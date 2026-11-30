@@ -54,6 +54,11 @@ function bindEvents() {
   els.closeDrawerBtn.addEventListener('click', closeEditor);
   els.drawerBackdrop.addEventListener('click', closeEditor);
   els.programForm.addEventListener('submit', saveProgram);
+  document.getElementById('offerReviewedBtn')?.addEventListener('click', () => {
+    if (!canEdit() || !els.programForm.dataset.programId || els.drawer.classList.contains('drawer-loading') || els.programForm.dataset.saving === '1') return;
+    els.programForm.dataset.markOfferReviewed = '1';
+    els.programForm.requestSubmit();
+  });
   els.deleteBtn.addEventListener('click', deleteProgram);
   els.restoreBtn?.addEventListener('click', restoreArchivedProgram);
   els.loadTemplateBtn?.addEventListener('click', loadTemplateIntoForm);
@@ -176,6 +181,25 @@ function bindEvents() {
     }, true);
   }
 
+  // Keep a virtualized title row stable through a real click. A background
+  // render between pointerdown and pointerup can otherwise remove the target.
+  els.tableBody?.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || !event.target.closest('[data-open-program]')) return;
+    state.programTitlePointerDown = true;
+  }, true);
+  const releaseTitlePointer = () => {
+    if (!state.programTitlePointerDown) return;
+    window.setTimeout(() => {
+      state.programTitlePointerDown = false;
+      if (state.deferredProgramWindowRender) {
+        state.deferredProgramWindowRender = false;
+        renderVirtualProgramWindow(true);
+      }
+    }, 0);
+  };
+  document.addEventListener('pointerup', releaseTitlePointer, true);
+  document.addEventListener('pointercancel', releaseTitlePointer, true);
+  window.addEventListener('blur', releaseTitlePointer);
   els.tableBody?.addEventListener('click', async (event) => {
     const openBtn = event.target.closest('[data-open-program]');
     if (openBtn) {
@@ -424,11 +448,14 @@ The rating is still shown locally in this browser, but it may not have synced to
   });
 
   els.programForm.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' || event.target.tagName === 'TEXTAREA' || event.target.type === 'submit' || event.target.type === 'button') return;
+    if (event.key !== 'Enter' || event.isComposing || event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return;
+    const field = event.target;
+    if (!canEdit() || !field.name || !['INPUT','TEXTAREA'].includes(field.tagName) ||
+        ['submit','button','checkbox','radio','hidden','date'].includes(field.type) ||
+        field.closest('.template-tools, .pbs-import-tools, .lookup-tools')) return;
     event.preventDefault();
-    const fields = Array.from(els.programForm.querySelectorAll('input, select, textarea, button')).filter((el) => !el.disabled && el.type !== 'hidden');
-    const index = fields.indexOf(event.target);
-    if (index >= 0 && index < fields.length - 1) fields[index + 1].focus();
+    if (event.repeat || els.drawer.classList.contains('drawer-loading') || els.programForm.dataset.saving === '1') return;
+    els.programForm.requestSubmit();
   });
 }
 
