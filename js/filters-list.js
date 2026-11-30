@@ -767,6 +767,7 @@ function getProgramTableScroller() {
 }
 
 function renderVirtualProgramWindow(force = false) {
+  if (state.programTitlePointerDown) { state.deferredProgramWindowRender = true; return; }
   const items = virtualProgramTable.items;
   const total = items.length;
   const scroller = getProgramTableScroller();
