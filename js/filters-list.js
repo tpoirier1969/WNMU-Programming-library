@@ -430,6 +430,8 @@ function matchesView(program, view) {
       return !program.is_archived;
     case 'archived':
       return program.is_archived;
+    case 'offers_review':
+      return program.offer_review_pending === true;
     case 'needs_apt_check':
       return flags.needsAptCheck;
     case 'ending_soon':
@@ -838,6 +840,8 @@ function renderStats() {
   els.statEnding.textContent = activeFlags.filter((x) => x.flags.rightsStatus === 'Ending soon').length.toLocaleString();
   els.statMissingRights.textContent = activeFlags.filter((x) => x.flags.missingRights).length.toLocaleString();
   els.statArchived.textContent = state.programs.filter((item) => item.is_archived).length.toLocaleString();
+  const reviewCount = document.getElementById('statOffersReview');
+  if (reviewCount) reviewCount.textContent = activeFlags.filter(({program}) => program.offer_review_pending === true).length.toLocaleString();
   syncQuickViewState();
 }
 
