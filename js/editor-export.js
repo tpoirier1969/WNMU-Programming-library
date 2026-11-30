@@ -19,6 +19,8 @@ function openEditor(id = null, duplicate = false) {
   document.body.classList.add('modal-open');
   els.drawerTitle.textContent = item ? (duplicate ? 'Duplicate program' : (canEdit() ? item.title : `View: ${item.title}`)) : 'New program';
   form.dataset.programId = item?.id || '';
+  delete form.dataset.markOfferReviewed;
+  document.getElementById('offerReviewedBtn')?.classList.toggle('hidden', !(canEdit() && item?.id && item.offer_review_pending));
   form.reset();
   fields.forEach((field) => {
     if (!form.elements[field]) return;
@@ -42,8 +44,7 @@ function openEditor(id = null, duplicate = false) {
   setLookupMessage('Loading program window…', 'info');
   setSelectedRowHighlight(state.selectedId);
 
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
+  {
       if (state.editorOpenToken !== openToken || els.drawer.classList.contains('hidden')) return;
 
       for (const field of fields) {
@@ -74,9 +75,8 @@ function openEditor(id = null, duplicate = false) {
         ensureLookupsLoaded(true).catch((error) => console.warn('Lookup warm load skipped:', error));
       }
 
-      requestAnimationFrame(() => form.elements.title.focus());
-    });
-  });
+      requestAnimationFrame(() => { if (state.editorOpenToken === openToken && !els.drawer.classList.contains('hidden')) form.elements.title.focus({preventScroll:true}); });
+  }
 }
 
 function renderFormFlags(item) {
@@ -174,6 +174,7 @@ async function saveProgram(event) {
     is_archived: Boolean(existingItem?.is_archived)
   };
 
+  if (programId && form.dataset.markOfferReviewed === '1') payload.offer_review_pending = false;
   const selectedRating = normalizeRating(form.elements.rating?.value);
 
   if (existingItem?.is_archived && payload.rights_end && payload.rights_end >= isoTodayValue()) {
