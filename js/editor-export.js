@@ -1,7 +1,7 @@
 // Editor interactions, save/delete, export, and query status
 // Extracted from the former monolithic app.js during the v1.5.10 structural refactor.
 
-function openEditor(id = null, duplicate = false) {
+function openEditor(id = null, duplicate = false, options = {}) {
   const form = els.programForm;
   let item = state.programs.find((program) => String(program.id) === String(id)) || null;
 
@@ -75,7 +75,7 @@ function openEditor(id = null, duplicate = false) {
         ensureLookupsLoaded(true).catch((error) => console.warn('Lookup warm load skipped:', error));
       }
 
-      requestAnimationFrame(() => { if (state.editorOpenToken === openToken && !els.drawer.classList.contains('hidden')) form.elements.title.focus({preventScroll:true}); });
+      if (!options.keepListFocus) requestAnimationFrame(() => { if (state.editorOpenToken === openToken && !els.drawer.classList.contains('hidden')) form.elements.title.focus({preventScroll:true}); });
   }
 }
 
