@@ -2,14 +2,60 @@
 // Extracted from the former monolithic app.js during the v1.5.10 structural refactor.
 
 function bindEvents() {
-  const openProgramFromLibrary = (programId) => {
-    if (!programId) return;
-    if (window.WNMU_WORKSPACE_TEST && typeof window.WNMUWorkspaceOpenProgram === 'function') {
-      void window.WNMUWorkspaceOpenProgram(programId);
-      return;
+  const listScroller = getProgramTableScroller();
+  if (listScroller) {
+    listScroller.tabIndex = 0;
+    listScroller.setAttribute('aria-label', 'Program list. Use Up and Down arrows to select programs.');
+  }
+  let listNavigationBusy = false;
+  function revealProgramInList(programId) {
+    const scroller = getProgramTableScroller();
+    if (!scroller || !scroller.getClientRects().length) return;
+    scroller.focus({ preventScroll: true });
+    const index = virtualProgramTable.items.findIndex(item => String(item.id) === String(programId));
+    if (index < 0) return;
+    const findRow = () => Array.from(els.tableBody.querySelectorAll('tr[data-id]')).find(row => row.dataset.id === String(programId));
+    let row = findRow();
+    if (!row) {
+      scroller.scrollTop = index * VIRTUAL_ROW_ESTIMATED_HEIGHT;
+      renderVirtualProgramWindow(true);
+      row = findRow();
     }
-    openEditor(programId);
+    row?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  const openProgramFromLibrary = async (programId) => {
+    if (!programId || listNavigationBusy) return;
+    const keepListFocus = Boolean(window.WNMU_WORKSPACE_TEST && !document.body.classList.contains('workspace-narrow'));
+    listNavigationBusy = true;
+    try {
+      if (window.WNMU_WORKSPACE_TEST && typeof window.WNMUWorkspaceOpenProgram === 'function') {
+        await window.WNMUWorkspaceOpenProgram(programId, { keepListFocus });
+      } else {
+        openEditor(programId);
+      }
+      if (keepListFocus && String(state.selectedId) === String(programId)) revealProgramInList(programId);
+    } finally {
+      listNavigationBusy = false;
+    }
   };
+
+  // The scrolling container keeps keyboard focus even when virtual rows
+  // are replaced, including when a reviewed offer leaves the results.
+  listScroller?.addEventListener('keydown', (event) => {
+    if (!['ArrowUp', 'ArrowDown'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
+    const target = event.target;
+    if (target !== listScroller && !target.closest('[data-open-program]')) return;
+    event.preventDefault();
+    if (listNavigationBusy) return;
+    const items = virtualProgramTable.items;
+    if (!items.length) return;
+    const selected = items.findIndex(item => String(item.id) === String(state.selectedId));
+    const index = selected < 0
+      ? (event.key === 'ArrowDown' ? 0 : items.length - 1)
+      : selected + (event.key === 'ArrowDown' ? 1 : -1);
+    if (index < 0 || index >= items.length) return;
+    void openProgramFromLibrary(items[index].id);
+  });
 
   els.adminBtn.addEventListener('click', () => {
     if (canEdit()) {
