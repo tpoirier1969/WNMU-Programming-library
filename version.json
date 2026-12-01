@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.155",
-  "requiredAppVersion": "v1.5.155",
-  "publishedVersion": "v1.5.155",
-  "appVersion": "v1.5.155",
-  "version": "v1.5.155",
-  "legacyCompatibilityVersion": "v1.5.155",
+  "currentAppVersion": "v1.5.156",
+  "requiredAppVersion": "v1.5.156",
+  "publishedVersion": "v1.5.156",
+  "appVersion": "v1.5.156",
+  "version": "v1.5.156",
+  "legacyCompatibilityVersion": "v1.5.156",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.155: New programs default to Use? Y. PBS import respects explicit sIX unavailability and leaves older unconfirmed sources blank.",
+  "notes": "v1.5.156: Strip leading whitespace from saved program descriptions.",
   "updated": "2026-12-01"
 }
