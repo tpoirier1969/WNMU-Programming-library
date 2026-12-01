@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.152",
-  "requiredAppVersion": "v1.5.152",
-  "publishedVersion": "v1.5.152",
-  "appVersion": "v1.5.152",
-  "version": "v1.5.152",
-  "legacyCompatibilityVersion": "v1.5.152",
+  "currentAppVersion": "v1.5.153",
+  "requiredAppVersion": "v1.5.153",
+  "publishedVersion": "v1.5.153",
+  "appVersion": "v1.5.153",
+  "version": "v1.5.153",
+  "legacyCompatibilityVersion": "v1.5.153",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.152: Keep in Review control for one review session; preserves pending status when saving or leaving a selected offer.",
+  "notes": "v1.5.153: Down arrow at the final Offers Review row completes the selected review while preserving Keep in Review and unsaved-edit guards.",
   "updated": "2026-12-01"
 }
