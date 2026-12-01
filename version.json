@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.150",
-  "requiredAppVersion": "v1.5.150",
-  "publishedVersion": "v1.5.150",
-  "appVersion": "v1.5.150",
-  "version": "v1.5.150",
-  "legacyCompatibilityVersion": "v1.5.150",
+  "currentAppVersion": "v1.5.151",
+  "requiredAppVersion": "v1.5.151",
+  "publishedVersion": "v1.5.151",
+  "appVersion": "v1.5.151",
+  "version": "v1.5.151",
+  "legacyCompatibilityVersion": "v1.5.151",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.150: permission-controlled shared urgent alerts, dismissal, resolver identity and resolution history.",
+  "notes": "v1.5.151: WNMU HOME navigation link.",
   "updated": "2026-12-01"
 }
