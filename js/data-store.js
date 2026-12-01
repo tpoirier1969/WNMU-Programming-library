@@ -2,6 +2,7 @@
 // Extracted from the former monolithic app.js during the v1.5.10 structural refactor.
 
 async function loadEverything(options = {}) {
+  state.offerLibraryLoading = true;
   const forceFresh = Boolean(options.forceFresh);
   let renderedFromCache = false;
 
@@ -55,6 +56,8 @@ async function loadEverything(options = {}) {
     setLoading('');
     const fallbackPrefix = renderedFromCache ? 'Showing cached library. ' : '';
     setStatus(`${fallbackPrefix}${error.message}`);
+  } finally {
+    state.offerLibraryLoading = false;
   }
 }
 
