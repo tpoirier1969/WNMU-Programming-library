@@ -1,6 +1,5 @@
 // Refresh the Offers Review queue without reloading the page or touching an open editor.
 (() => {
-  const interval = 60000;
   const pageSize = 200;
   let running = false;
   const rowVersion = row => row ? String(row.updated_at ?? '') + '|' + String(row.offer_review_pending === true) : '';
@@ -80,10 +79,17 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    window.setInterval(poll, interval);
-    window.setTimeout(poll, 3000);
-  });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) void poll(); });
-  window.addEventListener('focus', () => { void poll(); });
+  // Focus and visibility events can arrive together during a tab switch.
+  // Coalesce them into one check per activation, with no periodic polling.
+  let activationTimer;
+  function onActivation() {
+    if (document.hidden) return;
+    window.clearTimeout(activationTimer);
+    activationTimer = window.setTimeout(() => {
+      activationTimer = undefined;
+      void poll();
+    }, 150);
+  }
+  document.addEventListener('visibilitychange', onActivation);
+  window.addEventListener('focus', onActivation);
 })();
