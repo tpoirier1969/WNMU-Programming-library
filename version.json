@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.151",
-  "requiredAppVersion": "v1.5.151",
-  "publishedVersion": "v1.5.151",
-  "appVersion": "v1.5.151",
-  "version": "v1.5.151",
-  "legacyCompatibilityVersion": "v1.5.151",
+  "currentAppVersion": "v1.5.152",
+  "requiredAppVersion": "v1.5.152",
+  "publishedVersion": "v1.5.152",
+  "appVersion": "v1.5.152",
+  "version": "v1.5.152",
+  "legacyCompatibilityVersion": "v1.5.152",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.151: WNMU HOME navigation link.",
+  "notes": "v1.5.152: Keep in Review control for one review session; preserves pending status when saving or leaving a selected offer.",
   "updated": "2026-12-01"
 }
