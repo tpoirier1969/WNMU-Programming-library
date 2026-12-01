@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.149",
-  "requiredAppVersion": "v1.5.149",
-  "publishedVersion": "v1.5.149",
-  "appVersion": "v1.5.149",
-  "version": "v1.5.149",
-  "legacyCompatibilityVersion": "v1.5.149",
+  "currentAppVersion": "v1.5.150",
+  "requiredAppVersion": "v1.5.150",
+  "publishedVersion": "v1.5.150",
+  "appVersion": "v1.5.150",
+  "version": "v1.5.150",
+  "legacyCompatibilityVersion": "v1.5.150",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.149: private persistent urgent programming alerts and acknowledgment, offer-processing history; retains v1.5.148 editor and review changes.",
+  "notes": "v1.5.150: permission-controlled shared urgent alerts, dismissal, resolver identity and resolution history.",
   "updated": "2026-12-01"
 }
