@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.153",
-  "requiredAppVersion": "v1.5.153",
-  "publishedVersion": "v1.5.153",
-  "appVersion": "v1.5.153",
-  "version": "v1.5.153",
-  "legacyCompatibilityVersion": "v1.5.153",
+  "currentAppVersion": "v1.5.154",
+  "requiredAppVersion": "v1.5.154",
+  "publishedVersion": "v1.5.154",
+  "appVersion": "v1.5.154",
+  "version": "v1.5.154",
+  "legacyCompatibilityVersion": "v1.5.154",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.153: Down arrow at the final Offers Review row completes the selected review while preserving Keep in Review and unsaved-edit guards.",
+  "notes": "v1.5.154: Shared season-aware duplicate checks in the main editor and standalone Add Program. Different explicit seasons do not count as duplicates even when their NOLA matches.",
   "updated": "2026-12-01"
 }
