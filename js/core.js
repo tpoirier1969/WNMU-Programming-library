@@ -134,7 +134,7 @@ const SEARCH_INPUT_DEBOUNCE_MS = 140;
 const AUTO_ARCHIVE_LAST_RUN_KEY = 'program-library-auto-archive-last-run';
 const PROGRAM_CACHE_KEY = 'program-library-programs-cache-v1';
 const RATING_OVERLAY_KEY = 'program-library-rating-overrides-v1';
-const DEFAULT_NEW_PROGRAM_VALUES = Object.freeze({ package_type: 'HDBA', server_tape: 'sIX' });
+const DEFAULT_NEW_PROGRAM_VALUES = Object.freeze({ legacy_code: 'Y', package_type: 'HDBA', server_tape: 'sIX' });
 const CURATED_SOURCE_OPTIONS = Object.freeze(['sIX', 'Server', 'Tape', 'FTP', 'Feed', 'Unavailable', "Don't Have", 'Other']);
 
 function normalizeRating(value) {
