@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.144",
-  "requiredAppVersion": "v1.5.144",
-  "publishedVersion": "v1.5.144",
-  "appVersion": "v1.5.144",
-  "version": "v1.5.144",
-  "legacyCompatibilityVersion": "v1.5.144",
+  "currentAppVersion": "v1.5.148",
+  "requiredAppVersion": "v1.5.148",
+  "publishedVersion": "v1.5.148",
+  "appVersion": "v1.5.148",
+  "version": "v1.5.148",
+  "legacyCompatibilityVersion": "v1.5.148",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.144: contextual filter choice counts in the Programming Library, including topic, secondary topic, length, uses, distributor, status, rating, and active/archive scope; updated new-program distributor suggestion caching and navigation links; synchronized version-check and asset cache references across Programming, Add New Program, and Monthly Media pages.",
-  "updated": "2026-11-18"
+  "notes": "v1.5.148: arrow-key program list navigation, larger rights notes, rebalanced distributor and package fields, automatic Offers Review completion and synchronized review count. Includes earlier editor save and single-click updates.",
+  "updated": "2026-12-01"
 }
