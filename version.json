@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.159",
-  "requiredAppVersion": "v1.5.159",
-  "publishedVersion": "v1.5.159",
-  "appVersion": "v1.5.159",
-  "version": "v1.5.159",
-  "legacyCompatibilityVersion": "v1.5.159",
+  "currentAppVersion": "v1.5.160",
+  "requiredAppVersion": "v1.5.160",
+  "publishedVersion": "v1.5.160",
+  "appVersion": "v1.5.160",
+  "version": "v1.5.160",
+  "legacyCompatibilityVersion": "v1.5.160",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.159: Prompt before refreshing changed program-offer data on activation; protect unsaved edits.",
+  "notes": "v1.5.160: Fix false unsaved-work warning on offer refresh; update list only without modifying the selected program or draft.",
   "updated": "2026-12-01"
 }
