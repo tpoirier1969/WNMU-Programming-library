@@ -1241,6 +1241,7 @@
       case 'expired':
       case 'archive_candidate':
         return programs.filter(workspaceProgramOutOfRights);
+      case 'offers_review':
       case 'all':
       case '':
       case null:
@@ -2351,6 +2352,12 @@
         String(state.selectedId || '') !== String(id)) return false;
     return requestWorkspaceClearSelection('end-of-review-list');
   };
+  window.WNMUCanRefreshOffers = function () {
+    return !workspaceSelectionClearInProgress && !workspaceDiscardPromptOpen &&
+      !workspaceSuppressDirtyTracking && !workspaceFormDirty &&
+      (!workspaceFormBaseline || serializeWorkspaceProgramForm() === workspaceFormBaseline) &&
+      !els.programForm?.contains(document.activeElement);
+  };
   window.WNMUWorkspaceOpenProgram = workspaceOpenProgramWithGuard;
   window.WNMUWorkspaceFilterUi = {
     syncMultiDropdowns() {
@@ -2359,7 +2366,7 @@
     },
     updateSummary: updateWorkspaceFilterSummary
   };
-  window.WNMU_WORKSPACE_BUILD_VERSION = 'v1.5.156';
+  window.WNMU_WORKSPACE_BUILD_VERSION = 'v1.5.157';
   patchWorkspaceFunctions();
 
   if (document.readyState === 'loading') {
