@@ -1985,7 +1985,7 @@
       const payload = {
         legacy_code: form.elements.legacy_code.value || null,
         title: form.elements.title.value.trim(),
-        notes: form.elements.notes.value || null,
+        notes: form.elements.notes.value.trimStart() || null,
         episode_season: form.elements.episode_season.value || null,
         nola_eidr: form.elements.nola_eidr.value || null,
         program_type: form.elements.program_type.value || null,
@@ -2359,7 +2359,7 @@
     },
     updateSummary: updateWorkspaceFilterSummary
   };
-  window.WNMU_WORKSPACE_BUILD_VERSION = 'v1.5.153';
+  window.WNMU_WORKSPACE_BUILD_VERSION = 'v1.5.156';
   patchWorkspaceFunctions();
 
   if (document.readyState === 'loading') {
