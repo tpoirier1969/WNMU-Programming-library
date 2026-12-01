@@ -480,17 +480,9 @@ function isInteractiveElement(element) {
 }
 
 function duplicateMatches(titleValue, nolaValue, currentId = null) {
-  const title = normalizeLower(titleValue);
-  const normalizedNola = normalizeLower(nolaValue);
-  const nola = normalizedNola && !isPlaceholderNola(normalizedNola) ? normalizedNola : '';
   const current = currentId == null ? null : String(currentId);
-  return state.programs.filter((program) => {
-    if (current && String(program.id) === current) return false;
-    const titleMatch = title && normalizeLower(program.title) === title;
-    const programNola = normalizeLower(program.nola_eidr);
-    const nolaMatch = nola && programNola === nola && !isPlaceholderNola(programNola);
-    return titleMatch || nolaMatch;
-  });
+  return state.programs.filter((program) =>
+    (!current || String(program.id) !== current) && programDuplicateMatch(titleValue, nolaValue, program));
 }
 
 function renderDuplicateCheck() {
