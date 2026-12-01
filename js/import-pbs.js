@@ -227,7 +227,9 @@ function parsePbsOffer(rawText, mode = 'series') {
   const airingFields = buildAiringFields(scheduleMeta, episodeListings);
   const contentIdentifier = pbsImportVisibleText(sections['Content Identifier']);
   const distributor = pbsImportVisibleText(sections['Distributor']) || 'PBS';
-  const source = /\bvia\s+sIX\b/i.test(visibleText) ? 'sIX' : DEFAULT_NEW_PROGRAM_VALUES.server_tape;
+  const sourceUnavailable = /\b(?:not\s+(?:be\s+)?available|unavailable)\s+(?:via|on|through)\s+sIX\b/i.test(visibleText);
+  const sourceConfirmed = /\b(?:via|on|through)\s+sIX\b/i.test(visibleText);
+  const source = sourceUnavailable ? '' : (sourceConfirmed || (rightsBegin && rightsBegin >= '2022-01-01') || !rightsBegin ? 'sIX' : '');
   const description = pbsImportVisibleText(sections['About this program']);
   const episodeSeasonSeries = buildEpisodeSeasonValue(episodeNumbers.length ? episodeNumbers : episodeListings.map((episode) => episode.episodeCode).filter(Boolean));
   const firstEpisode = episodeListings[0] || { episodeCode: episodeNumbers[0] || '', title: '' };
@@ -358,7 +360,7 @@ function applyPbsImportToForm(parsed) {
   form.elements.rights_end.value = formatShortDateInput(payload.rights_end) || '';
   setSelectFieldValue('program_type', payload.program_type || '');
   setSelectFieldValue('package_type', payload.package_type || DEFAULT_NEW_PROGRAM_VALUES.package_type);
-  setSelectFieldValue('server_tape', payload.server_tape || DEFAULT_NEW_PROGRAM_VALUES.server_tape);
+  setSelectFieldValue('server_tape', payload.server_tape ?? DEFAULT_NEW_PROGRAM_VALUES.server_tape);
   setSelectFieldValue('topic', '');
   form.elements.distributor.value = payload.distributor || '';
   ['rights_begin', 'rights_end'].forEach(syncDateProxyField);
