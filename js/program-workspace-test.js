@@ -2355,8 +2355,7 @@
   window.WNMUCanRefreshOffers = function () {
     return !workspaceSelectionClearInProgress && !workspaceDiscardPromptOpen &&
       !workspaceSuppressDirtyTracking && !workspaceFormDirty &&
-      (!workspaceFormBaseline || serializeWorkspaceProgramForm() === workspaceFormBaseline) &&
-      !els.programForm?.contains(document.activeElement);
+      (!workspaceFormBaseline || serializeWorkspaceProgramForm() === workspaceFormBaseline);
   };
   window.WNMUWorkspaceOpenProgram = workspaceOpenProgramWithGuard;
   window.WNMUWorkspaceFilterUi = {
