@@ -413,33 +413,38 @@ async function findDuplicateMatches(titleValue, nolaValue) {
   const meaningfulNola = normalizeText(nolaValue);
   const matchesById = new Map();
   const queries = [];
+  const pageSize = 200;
+
+  // Fetch all matching candidates, then apply the same season-aware rule as
+  // the main editor. An arbitrary pre-filter limit could hide the actual season.
+  async function fetchCandidates(field, pattern) {
+    for (let offset = 0; ; offset += pageSize) {
+      const { data, error } = await state.supabase.from('programs_enriched')
+        .select('id,title,nola_eidr,is_archived')
+        .ilike(field, pattern)
+        .order('id', { ascending: true })
+        .range(offset, offset + pageSize - 1);
+      if (error) throw error;
+      const rows = data || [];
+      for (const item of rows) {
+        if (programDuplicateMatch(title, meaningfulNola, item)) matchesById.set(String(item.id), item);
+      }
+      if (rows.length < pageSize) break;
+    }
+  }
 
   if (title) {
-    queries.push(state.supabase
-      .from('programs_enriched')
-      .select('id,title,nola_eidr,is_archived')
-      .ilike('title', title)
-      .order('title', { ascending: true })
-      .limit(8));
+    const parts = programDuplicateTitleParts(title);
+    // Prefix candidates accommodate alternate season spelling and trailing
+    // asterisks. The shared rule eliminates unrelated prefix matches.
+    queries.push(fetchCandidates('title', parts.base + '%'));
   }
   if (meaningfulNola && !isPlaceholderNola(meaningfulNola)) {
-    queries.push(state.supabase
-      .from('programs_enriched')
-      .select('id,title,nola_eidr,is_archived')
-      .ilike('nola_eidr', meaningfulNola)
-      .order('title', { ascending: true })
-      .limit(8));
+    queries.push(fetchCandidates('nola_eidr', meaningfulNola));
   }
-
-  if (!queries.length) return [];
-
-  const responses = await Promise.all(queries);
-  for (const response of responses) {
-    if (response.error) throw response.error;
-    (response.data || []).forEach((item) => matchesById.set(String(item.id), item));
-  }
-
-  return Array.from(matchesById.values()).sort((a, b) => normalizeText(a.title).localeCompare(normalizeText(b.title), undefined, { sensitivity: 'base' }));
+  await Promise.all(queries);
+  return Array.from(matchesById.values()).sort((a, b) =>
+    normalizeText(a.title).localeCompare(normalizeText(b.title), undefined, { sensitivity: 'base' }));
 }
 
 function renderDuplicateMatches(matches, titleValue, nolaValue) {
