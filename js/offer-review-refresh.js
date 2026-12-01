@@ -39,7 +39,7 @@
   async function poll(approved = false) {
     if (running || !canCheck()) return;
     if (approved && !ready()) {
-      showNotice('Finish or save your current edits before refreshing. Your work has not been changed.');
+      showNotice('The editor is busy. Try Refresh now again when the current action finishes.');
       return;
     }
     running = true;
@@ -70,7 +70,7 @@
       if (!changed.size) { hideNotice(); return; }
       if (!approved) {
         showNotice(ready() ? 'Program offer data has been updated. Refresh the library?' :
-          'Program offer data has been updated. Finish or save your current edits, then refresh when ready.');
+          'Program offer data has been updated. Refresh when the current action finishes.');
         return;
       }
       const updates = new Map();
@@ -82,7 +82,7 @@
         for (const row of data || []) updates.set(String(row.id), row);
       }
       if (!ready() || state.session !== session || state.programs !== library) {
-        showNotice('Refresh deferred to protect your current work. Try again when ready.');
+        showNotice('The editor is busy. Your work is unchanged; try Refresh now again when ready.');
         return;
       }
       const current = new Map(library.map(row => [String(row.id), row]));
@@ -108,7 +108,14 @@
       if (count) {
         recacheProgramDerived();
         state.templateSourceDirty = true;
-        refreshUiAfterProgramMutation('Offers Review refreshed from server.', { renderFilters: false });
+        // List-only updates must not trigger the workspace's selection-clear
+        // watcher or rebuild editor controls. Preserve even unsaved new drafts.
+        state.offerReviewListOnlyRefresh = true;
+        try {
+          refreshUiAfterProgramMutation('Offers Review refreshed from server.', { renderFilters: false });
+        } finally {
+          state.offerReviewListOnlyRefresh = false;
+        }
       }
     } catch (error) {
       console.warn('Offers Review refresh skipped:', error);
