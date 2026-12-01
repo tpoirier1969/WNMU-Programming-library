@@ -53,6 +53,20 @@ function bindEvents() {
     const index = selected < 0
       ? (event.key === 'ArrowDown' ? 0 : items.length - 1)
       : selected + (event.key === 'ArrowDown' ? 1 : -1);
+    if (index >= items.length && selected === items.length - 1 &&
+        event.key === 'ArrowDown' && state.currentView === 'offers_review' &&
+        window.WNMU_WORKSPACE_TEST && typeof window.WNMUWorkspaceFinishLastOffer === 'function') {
+      listNavigationBusy = true;
+      void (async () => {
+        try {
+          const finished = await window.WNMUWorkspaceFinishLastOffer(items[selected].id);
+          if (finished && listScroller.getClientRects().length) listScroller.focus({ preventScroll: true });
+        } finally {
+          listNavigationBusy = false;
+        }
+      })();
+      return;
+    }
     if (index < 0 || index >= items.length) return;
     void openProgramFromLibrary(items[index].id);
   });
