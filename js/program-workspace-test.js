@@ -1818,7 +1818,7 @@
     return true;
   }
 
-  async function workspaceOpenProgramWithGuard(id) {
+  async function workspaceOpenProgramWithGuard(id, options = {}) {
     if (!id || workspaceSelectionClearInProgress || els.programForm?.dataset.saving === '1') return;
     const next = String(id);
     const formId = String(els.programForm?.dataset?.programId || '');
@@ -1837,7 +1837,7 @@
       }
       if (hasLoadedExistingProgram && !await completeWorkspaceOfferReview()) return;
       workspaceHiddenSelectedAckId = null;
-      openEditor(next);
+      openEditor(next, false, options);
     } finally {
       workspaceSelectionClearInProgress = false;
     }
@@ -2252,9 +2252,9 @@
     if (typeof openEditor === 'function' && !window.__wnmuWorkspaceOpenPatched) {
       window.__wnmuWorkspaceOpenPatched = true;
       const originalOpenEditor = openEditor;
-      openEditor = function workspaceOpenEditor(id = null, duplicate = false) {
+      openEditor = function workspaceOpenEditor(id = null, duplicate = false, options = {}) {
         syncWorkspaceMode();
-        const result = originalOpenEditor.call(this, id, duplicate);
+        const result = originalOpenEditor.call(this, id, duplicate, { ...options, keepListFocus: options.keepListFocus && !isNarrowWorkspace() });
         const selected = id && !duplicate && state.programs.find((program) => String(program.id) === String(id));
         workspaceOfferReviewId = isWorkspaceAdmin() && state.currentView === 'offers_review' && selected?.offer_review_pending
           ? String(id) : null;
@@ -2303,7 +2303,7 @@
     },
     updateSummary: updateWorkspaceFilterSummary
   };
-  window.WNMU_WORKSPACE_BUILD_VERSION = 'v1.5.125';
+  window.WNMU_WORKSPACE_BUILD_VERSION = 'v1.5.148';
   patchWorkspaceFunctions();
 
   if (document.readyState === 'loading') {
