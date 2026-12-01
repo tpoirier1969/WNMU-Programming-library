@@ -2125,6 +2125,8 @@
         if (els.statEnding) els.statEnding.textContent = inRightsFlags.filter((x) => x.flags.rightsStatus === 'Ending soon').length.toLocaleString();
         if (els.statMissingRights) els.statMissingRights.textContent = flags.filter((x) => x.flags.missingRights).length.toLocaleString();
         if (els.statArchived) els.statArchived.textContent = state.programs.filter(workspaceProgramOutOfRights).length.toLocaleString();
+        const offerReviewCount = document.getElementById('statOffersReview');
+        if (offerReviewCount) offerReviewCount.textContent = workspaceRightsPoolForView('offers_review').filter((program) => matchesView(program, 'offers_review')).length.toLocaleString();
         if (typeof syncQuickViewState === 'function') syncQuickViewState();
         updateWorkspaceDiagnosticStats();
         updateWorkspaceFilterSummary();
