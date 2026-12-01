@@ -47,7 +47,7 @@ const els = {
   pbsImportPreview: $('#pbsImportPreview')
 };
 
-const DEFAULT_NEW_PROGRAM_VALUES = Object.freeze({ package_type: 'HDBA', server_tape: 'sIX' });
+const DEFAULT_NEW_PROGRAM_VALUES = Object.freeze({ legacy_code: 'Y', package_type: 'HDBA', server_tape: 'sIX' });
 const CURATED_SOURCE_OPTIONS = Object.freeze(['sIX', 'Server', 'Tape', 'FTP', 'Feed', 'Unavailable', "Don't Have", 'Other']);
 const NOLA_PLACEHOLDERS = new Set(['nonola', 'no nola', 'no-nola', 'n/a', 'na', 'none', 'unknown']);
 
@@ -559,7 +559,7 @@ function applyTemplateToForm(templateId) {
   });
   form.elements.secondary_topic.value = normalizeMultiValueInput(item.secondary_topic || '');
   renderSecondaryTopicSuggestions();
-  form.elements.legacy_code.value = '';
+  form.elements.legacy_code.value = DEFAULT_NEW_PROGRAM_VALUES.legacy_code;
   form.elements.episode_season.value = '';
   form.elements.nola_eidr.value = '';
   form.elements.aired_13_1.value = '';
