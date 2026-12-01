@@ -1938,7 +1938,7 @@
     const originalRenderTable = renderTable;
     renderTable = function workspaceSelectionRenderTable(...args) {
       const result = originalRenderTable.apply(this, args);
-      window.setTimeout(maybeClearSelectionAfterTableRender, 0);
+      if (!state.offerReviewListOnlyRefresh) window.setTimeout(maybeClearSelectionAfterTableRender, 0);
       return result;
     };
   }
@@ -2352,10 +2352,12 @@
         String(state.selectedId || '') !== String(id)) return false;
     return requestWorkspaceClearSelection('end-of-review-list');
   };
+  // Offer refresh only updates list data; the open form is never replaced.
+  // Dirty-form snapshots can change when defaults or lookup controls initialize.
+  // Block actual editor transitions, not clean or dirty draft contents.
   window.WNMUCanRefreshOffers = function () {
     return !workspaceSelectionClearInProgress && !workspaceDiscardPromptOpen &&
-      !workspaceSuppressDirtyTracking && !workspaceFormDirty &&
-      (!workspaceFormBaseline || serializeWorkspaceProgramForm() === workspaceFormBaseline);
+      !els.drawer?.classList.contains('drawer-loading');
   };
   window.WNMUWorkspaceOpenProgram = workspaceOpenProgramWithGuard;
   window.WNMUWorkspaceFilterUi = {
@@ -2365,7 +2367,7 @@
     },
     updateSummary: updateWorkspaceFilterSummary
   };
-  window.WNMU_WORKSPACE_BUILD_VERSION = 'v1.5.157';
+  window.WNMU_WORKSPACE_BUILD_VERSION = 'v1.5.160';
   patchWorkspaceFunctions();
 
   if (document.readyState === 'loading') {
