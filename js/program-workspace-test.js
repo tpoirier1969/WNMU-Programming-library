@@ -258,7 +258,12 @@
         font-size: .84rem !important;
       }
       body.workspace-test-page #editorDrawer textarea[name="notes"] { min-height: 58px !important; rows: 2; }
-      body.workspace-test-page #editorDrawer textarea[name="rights_notes"] { min-height: 32px !important; }
+      body.workspace-test-page #editorDrawer textarea[name="rights_notes"] {
+        min-height: 68px !important;
+        height: 68px !important;
+        resize: vertical !important;
+        line-height: 1.35 !important;
+      }
       body.workspace-test-page #editorDrawer .lookup-tools,
       body.workspace-test-page #editorDrawer .template-tools { grid-template-columns: minmax(0,1fr) auto !important; gap: 6px !important; }
       body.workspace-test-page #editorDrawer .program-rights-row {
@@ -266,8 +271,24 @@
         gap: 7px !important;
       }
       body.workspace-test-page #editorDrawer .compact-form-row {
-        grid-template-columns: minmax(80px,.6fr) minmax(122px,.95fr) minmax(54px,.35fr) minmax(74px,.5fr) minmax(74px,.5fr) minmax(76px,.55fr) minmax(76px,.55fr) !important;
+        grid-template-columns: minmax(0,1.05fr) minmax(0,.76fr) minmax(0,.35fr) minmax(0,.65fr) minmax(0,.5fr) minmax(0,.55fr) minmax(0,.55fr) !important;
         gap: 7px !important;
+        width: 100% !important;
+        align-items: end !important;
+      }
+      body.workspace-test-page #editorDrawer .compact-form-row:has(#voteFieldWrap.hidden-field),
+      body.workspace-test-page #editorDrawer .compact-form-row:has(#voteFieldWrap.hidden) {
+        grid-template-columns: minmax(0,1.05fr) minmax(0,.76fr) minmax(0,.65fr) minmax(0,.5fr) minmax(0,.55fr) minmax(0,.55fr) !important;
+      }
+      @media (max-width: 780px) {
+        body.workspace-test-page #editorDrawer .compact-form-row,
+        body.workspace-test-page #editorDrawer .compact-form-row:has(#voteFieldWrap.hidden-field),
+        body.workspace-test-page #editorDrawer .compact-form-row:has(#voteFieldWrap.hidden) {
+          grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+        }
+        body.workspace-test-page #editorDrawer .compact-form-row .rights-notes-field {
+          grid-column: 1 / -1;
+        }
       }
       body.workspace-test-page #editorDrawer .editor-rating-row { margin: 0 !important; }
       body.workspace-test-page #editorDrawer .editor-star-rating { min-height: 32px !important; padding: 4px 8px !important; }
