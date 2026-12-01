@@ -1548,6 +1548,7 @@
   let workspaceDiscardPromptOpen = false;
   let workspaceHiddenSelectedAckId = null;
   let workspaceSelectionClearInProgress = false;
+  let workspaceOfferReviewId = null;
 
   function serializeWorkspaceProgramForm() {
     const form = els.programForm;
@@ -1765,17 +1766,48 @@
     });
   }
 
+  // A review is completed by leaving its details, not by clicking a second
+  // button. Only a title opened from the Offers Review view is eligible.
+  async function completeWorkspaceOfferReview() {
+    const id = workspaceOfferReviewId;
+    if (!id || !canEdit()) return true;
+    const item = state.programs.find((program) => String(program.id) === id);
+    if (!item?.offer_review_pending) {
+      workspaceOfferReviewId = null;
+      return true;
+    }
+    try {
+      const { data, error } = await state.supabase.from('programs')
+        .update({ offer_review_pending: false }).eq('id', id).select('id').single();
+      if (error) throw error;
+      if (String(data?.id) !== id) throw new Error('Review status could not be confirmed.');
+      // Change only the reviewed flag in the local copy; don't overwrite any
+      // unsaved editor values or other program metadata.
+      const current = state.programs.find((program) => String(program.id) === id);
+      if (current) mergeProgramIntoState({ ...current, offer_review_pending: false });
+      workspaceOfferReviewId = null;
+      refreshUiAfterProgramMutation('Offer reviewed.', { renderFilters: false });
+      return true;
+    } catch (error) {
+      console.error(error);
+      setStatus('Could not mark offer reviewed: ' + error.message);
+      alert('Could not mark this offer reviewed. It will remain in the review list. ' + error.message);
+      return false;
+    }
+  }
+
   async function requestWorkspaceClearSelection(reason) {
-    if (workspaceSelectionClearInProgress) return false;
+    if (workspaceSelectionClearInProgress || els.programForm?.dataset.saving === '1') return false;
     const message = reason === 'clear-filters'
       ? 'Continue editing, or discard the edits and clear all filters.'
       : reason === 'filter-removed'
         ? 'The selected program no longer matches the current filters. Continue editing, or discard the edits and clear the details panel.'
         : 'Continue editing, or discard the edits and clear this program from the details panel.';
-    const discardOrClean = await promptDiscardWorkspaceEdits(message);
-    if (!discardOrClean) return false;
     workspaceSelectionClearInProgress = true;
     try {
+      const discardOrClean = await promptDiscardWorkspaceEdits(message);
+      if (!discardOrClean) return false;
+      if (reason !== 'filter-removed' && !await completeWorkspaceOfferReview()) return false;
       workspaceHiddenSelectedAckId = null;
       setWorkspaceFormDirty(false);
       workspaceFormBaseline = '';
@@ -1787,7 +1819,7 @@
   }
 
   async function workspaceOpenProgramWithGuard(id) {
-    if (!id) return;
+    if (!id || workspaceSelectionClearInProgress || els.programForm?.dataset.saving === '1') return;
     const next = String(id);
     const formId = String(els.programForm?.dataset?.programId || '');
     const selectedId = state?.selectedId == null ? '' : String(state.selectedId);
@@ -1795,13 +1827,20 @@
 
     // A title click always means open/select that title. Do not toggle the
     // current selection off, and never guard the blank/new-program form.
-    if (workspaceFormDirty && hasLoadedExistingProgram && selectedId !== next) {
-      const discard = await promptDiscardWorkspaceEdits('Continue editing the current program, or discard edits and open the selected program.');
-      if (!discard) return;
-      setWorkspaceFormDirty(false);
+    if (hasLoadedExistingProgram && selectedId === next) return;
+    workspaceSelectionClearInProgress = true;
+    try {
+      if (workspaceFormDirty && hasLoadedExistingProgram) {
+        const discard = await promptDiscardWorkspaceEdits('Continue editing the current program, or discard edits and open the selected program.');
+        if (!discard) return;
+        setWorkspaceFormDirty(false);
+      }
+      if (hasLoadedExistingProgram && !await completeWorkspaceOfferReview()) return;
+      workspaceHiddenSelectedAckId = null;
+      openEditor(next);
+    } finally {
+      workspaceSelectionClearInProgress = false;
     }
-    workspaceHiddenSelectedAckId = null;
-    openEditor(next);
   }
 
   function installWorkspaceDirtyTracking() {
@@ -1906,7 +1945,7 @@
         return;
       }
       const form = els.programForm;
-      if (form.dataset.saving === '1' || els.drawer.classList.contains('drawer-loading')) return;
+      if (workspaceSelectionClearInProgress || form.dataset.saving === '1' || els.drawer.classList.contains('drawer-loading')) return;
       const programId = form.dataset.programId || null;
       const existingItem = programId ? state.programs.find((program) => String(program.id) === String(programId)) : null;
       const payload = {
@@ -1931,7 +1970,7 @@
         exclude_from_auto_archive: Boolean(existingItem?.exclude_from_auto_archive)
       };
 
-      if (programId && form.dataset.markOfferReviewed === '1') payload.offer_review_pending = false;
+      if (programId && String(programId) === workspaceOfferReviewId) payload.offer_review_pending = false;
       const selectedRating = normalizeRating(form.elements.rating?.value);
 
       if (!payload.title) {
@@ -2216,6 +2255,9 @@
       openEditor = function workspaceOpenEditor(id = null, duplicate = false) {
         syncWorkspaceMode();
         const result = originalOpenEditor.call(this, id, duplicate);
+        const selected = id && !duplicate && state.programs.find((program) => String(program.id) === String(id));
+        workspaceOfferReviewId = isWorkspaceAdmin() && state.currentView === 'offers_review' && selected?.offer_review_pending
+          ? String(id) : null;
         els.drawerBackdrop?.classList.add('hidden');
         document.body.classList.remove('modal-open');
         document.body.classList.add('workspace-editor-open');
@@ -2238,6 +2280,7 @@
         setWorkspaceFormDirty(false);
         workspaceFormBaseline = '';
         workspaceHiddenSelectedAckId = null;
+        workspaceOfferReviewId = null;
         const result = originalCloseEditor.apply(this, args);
         document.body.classList.remove('workspace-editor-open');
         if (isNarrowWorkspace()) setWorkspaceActivePanel('library');
