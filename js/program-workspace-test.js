@@ -2343,6 +2343,14 @@
     ensureWorkspaceEditorOpen();
   }
 
+  // Moving past the last visible review row is an explicit review exit.
+  window.WNMUWorkspaceFinishLastOffer = async function finishLastOffer(id) {
+    if (!isWorkspaceAdmin() || state.currentView !== 'offers_review' ||
+        !id || String(id) !== workspaceOfferReviewId ||
+        String(els.programForm?.dataset.programId || '') !== String(id) ||
+        String(state.selectedId || '') !== String(id)) return false;
+    return requestWorkspaceClearSelection('end-of-review-list');
+  };
   window.WNMUWorkspaceOpenProgram = workspaceOpenProgramWithGuard;
   window.WNMUWorkspaceFilterUi = {
     syncMultiDropdowns() {
@@ -2351,7 +2359,7 @@
     },
     updateSummary: updateWorkspaceFilterSummary
   };
-  window.WNMU_WORKSPACE_BUILD_VERSION = 'v1.5.152';
+  window.WNMU_WORKSPACE_BUILD_VERSION = 'v1.5.153';
   patchWorkspaceFunctions();
 
   if (document.readyState === 'loading') {
