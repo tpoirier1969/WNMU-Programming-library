@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.156",
-  "requiredAppVersion": "v1.5.156",
-  "publishedVersion": "v1.5.156",
-  "appVersion": "v1.5.156",
-  "version": "v1.5.156",
-  "legacyCompatibilityVersion": "v1.5.156",
+  "currentAppVersion": "v1.5.157",
+  "requiredAppVersion": "v1.5.157",
+  "publishedVersion": "v1.5.157",
+  "appVersion": "v1.5.157",
+  "version": "v1.5.157",
+  "legacyCompatibilityVersion": "v1.5.157",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.156: Strip leading whitespace from saved program descriptions.",
+  "notes": "v1.5.157: Offers Review checks for server changes every minute and when returning to the page; refreshes changed records without reloading or disrupting edits. Includes pending titles with missing/expired rights.",
   "updated": "2026-12-01"
 }
