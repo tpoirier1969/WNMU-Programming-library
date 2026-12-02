@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.160",
-  "requiredAppVersion": "v1.5.160",
-  "publishedVersion": "v1.5.160",
-  "appVersion": "v1.5.160",
-  "version": "v1.5.160",
-  "legacyCompatibilityVersion": "v1.5.160",
+  "currentAppVersion": "v1.5.161",
+  "requiredAppVersion": "v1.5.161",
+  "publishedVersion": "v1.5.161",
+  "appVersion": "v1.5.161",
+  "version": "v1.5.161",
+  "legacyCompatibilityVersion": "v1.5.161",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.160: Fix false unsaved-work warning on offer refresh; update list only without modifying the selected program or draft.",
+  "notes": "v1.5.161: Fix persistent refresh blocker caused by stale editor flags; only block actual saves or changed inline air dates.",
   "updated": "2026-12-01"
 }
