@@ -9,10 +9,22 @@
       !state.offerLibraryLoading && !window.__wnmuVersionGateActive;
   }
 
-  function ready() {
-    return canCheck() && !state.lookupBusy && !state.inlineAiringEditorId &&
-      !els.programForm?.dataset.saving && !els.drawer?.classList.contains('drawer-loading') &&
-      (typeof window.WNMUCanRefreshOffers !== 'function' || window.WNMUCanRefreshOffers());
+  // The list-only refresh never rewrites the main editor. A stored
+  // inlineAiringEditorId can remain set after the row leaves the viewport.
+  // Only a live inline draft or actual save needs to block a list redraw.
+  function refreshBlocker() {
+    if (els.programForm?.dataset.saving === '1') return 'A program is being saved. Try Refresh now again after it finishes.';
+    for (const editor of els.tableBody?.querySelectorAll('[data-inline-airing-editor]') || []) {
+      if (editor.querySelector('[data-inline-airing-save]')?.disabled) {
+        return 'Quick air dates are being saved. Try Refresh now again after the save finishes.';
+      }
+      for (const input of editor.querySelectorAll('[data-inline-airing-field]')) {
+        if (input.value !== input.defaultValue) {
+          return 'There are unsaved Quick air dates in the program list. Save them before refreshing the list.';
+        }
+      }
+    }
+    return '';
   }
 
   let notice;
@@ -38,9 +50,9 @@
 
   async function poll(approved = false) {
     if (running || !canCheck()) return;
-    if (approved && !ready()) {
-      showNotice('The editor is busy. Try Refresh now again when the current action finishes.');
-      return;
+    if (approved) {
+      const blocker = refreshBlocker();
+      if (blocker) { showNotice(blocker); return; }
     }
     running = true;
     const session = state.session;
@@ -67,10 +79,11 @@
       }
       // Never replace the record currently open in the editor.
       changed.delete(String(state.selectedId ?? ''));
+      // Keep the visible inline editor's source row untouched during refresh.
+      // The redraw is safe because refreshBlocker checks for unsaved inline values.
       if (!changed.size) { hideNotice(); return; }
       if (!approved) {
-        showNotice(ready() ? 'Program offer data has been updated. Refresh the library?' :
-          'Program offer data has been updated. Refresh when the current action finishes.');
+        showNotice('Program offer data has been updated. Refresh the library?');
         return;
       }
       const updates = new Map();
@@ -81,10 +94,12 @@
         if (error) throw error;
         for (const row of data || []) updates.set(String(row.id), row);
       }
-      if (!ready() || state.session !== session || state.programs !== library) {
-        showNotice('The editor is busy. Your work is unchanged; try Refresh now again when ready.');
+      if (!canCheck() || state.session !== session || state.programs !== library) {
+        showNotice('The library state changed during the refresh. Try Refresh now again.');
         return;
       }
+      const blocker = refreshBlocker();
+      if (blocker) { showNotice(blocker); return; }
       const current = new Map(library.map(row => [String(row.id), row]));
       let count = 0;
       for (const id of ids) {
