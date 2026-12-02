@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.161",
-  "requiredAppVersion": "v1.5.161",
-  "publishedVersion": "v1.5.161",
-  "appVersion": "v1.5.161",
-  "version": "v1.5.161",
-  "legacyCompatibilityVersion": "v1.5.161",
+  "currentAppVersion": "v1.5.162",
+  "requiredAppVersion": "v1.5.162",
+  "publishedVersion": "v1.5.162",
+  "appVersion": "v1.5.162",
+  "version": "v1.5.162",
+  "legacyCompatibilityVersion": "v1.5.162",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.161: Fix persistent refresh blocker caused by stale editor flags; only block actual saves or changed inline air dates.",
-  "updated": "2026-12-01"
+  "notes": "v1.5.162: Add Process Program Offers link next to WNMU HOME; opens ChatGPT with the existing automation's on-demand instruction.",
+  "updated": "2026-12-02"
 }
