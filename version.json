@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.164",
-  "requiredAppVersion": "v1.5.164",
-  "publishedVersion": "v1.5.164",
-  "appVersion": "v1.5.164",
-  "version": "v1.5.164",
-  "legacyCompatibilityVersion": "v1.5.164",
+  "currentAppVersion": "v1.5.165",
+  "requiredAppVersion": "v1.5.165",
+  "publishedVersion": "v1.5.165",
+  "appVersion": "v1.5.165",
+  "version": "v1.5.165",
+  "legacyCompatibilityVersion": "v1.5.165",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.164: Replace the Programming Library's Hide/Show filters text button with an accessible accordion chevron, pointing down when expanded and right when collapsed. Compact filters remains a separate option; filter selections and saved collapse preferences are preserved.",
+  "notes": "v1.5.165: Remove ineffective Compact/Full filters option and its script. Keep the existing accordion arrow as the sole filter visibility control (open or collapsed), preserving selected filters and collapse preference.",
   "updated": "2026-12-14"
 }
