@@ -396,7 +396,7 @@ The rating is still shown locally in this browser, but it may not have synced to
     }
   });
 
-  [els.codeFilter, els.topicFilter, els.secondaryTopicFilter, els.lengthFilter, els.distributorFilter, els.programTypeFilter, els.statusFilter, els.searchFieldSelect, els.ratingFilter, els.rightsWindowStartFilter, els.rightsWindowEndFilter]
+  [els.codeFilter, els.topicFilter, els.secondaryTopicFilter, els.regionFilter, els.lengthFilter, els.distributorFilter, els.programTypeFilter, els.statusFilter, els.searchFieldSelect, els.ratingFilter, els.rightsWindowStartFilter, els.rightsWindowEndFilter]
     .filter(Boolean)
     .forEach((el) => el.addEventListener('change', updateQueryStatus));
 
