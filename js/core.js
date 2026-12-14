@@ -69,6 +69,7 @@ const els = {
   searchFieldSelect: $('#searchFieldSelect'),
   topicFilter: $('#topicFilter'),
   secondaryTopicFilter: $('#secondaryTopicFilter'),
+  regionFilter: $('#regionFilter'),
   distributorFilter: $('#distributorFilter'),
   programTypeFilter: $('#programTypeFilter'),
   lengthFilter: $('#lengthFilter'),
