@@ -231,6 +231,15 @@
               <option value="missing_info">Missing info</option>
             </select>
           </div>
+          <div class="filter-box cluster-simulcast">
+            <label class="filter-label" for="simulcastFilter">Simulcast granted</label>
+            <select id="simulcastFilter" aria-label="Filter by simulcast permission">
+              <option value="">All</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+              <option value="unknown">Not confirmed</option>
+            </select>
+          </div>
           <div class="filter-box cluster-rating">
             <label class="filter-label" for="ratingFilter">Rating</label>
             <select id="ratingFilter">
@@ -413,6 +422,13 @@
               <input name="rights_end_picker" type="date" class="date-picker-proxy" tabindex="-1" aria-hidden="true" />
             </div>
           </label>
+          <label class="compact-simulcast">Simulcast granted
+            <select name="simulcast_granted" aria-label="Simulcast granted">
+              <option value="">Not confirmed</option>
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </label>
         </div>
         <label>Topic
           <select name="topic"></select>
@@ -422,7 +438,7 @@
           <datalist id="secondaryTopicList"></datalist>
         </label>
         <div id="programRegionEditor" class="span-full" role="group" aria-label="Program region tags">
-          <div class="program-region-heading">Regions</div>
+          <div class="program-region-heading">Regions <button type="button" id="programRegionAutomaticBtn" class="mini-clear" hidden>Use automatic</button></div>
           <div id="programRegionCheckboxes"></div>
           <small id="programRegionMessage" aria-live="polite"></small>
         </div>
