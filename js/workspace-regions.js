@@ -108,7 +108,7 @@
     if (message) message.textContent = 'Saving region tags…';
     try {
       const { data, error } = await state.supabase.from('program_regions')
-        .update({ added_tags: [...added], removed_tags: [...removed] })
+        .update({ added_tags: [...added], removed_tags: [...removed], updated_at: new Date().toISOString() })
         .eq('program_id', id)
         .select('program_id,auto_tags,added_tags,removed_tags')
         .single();
