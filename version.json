@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.165",
-  "requiredAppVersion": "v1.5.165",
-  "publishedVersion": "v1.5.165",
-  "appVersion": "v1.5.165",
-  "version": "v1.5.165",
-  "legacyCompatibilityVersion": "v1.5.165",
+  "currentAppVersion": "v1.5.166",
+  "requiredAppVersion": "v1.5.166",
+  "publishedVersion": "v1.5.166",
+  "appVersion": "v1.5.166",
+  "version": "v1.5.166",
+  "legacyCompatibilityVersion": "v1.5.166",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.165: Remove ineffective Compact/Full filters option and its script. Keep the existing accordion arrow as the sole filter visibility control (open or collapsed), preserving selected filters and collapse preference.",
+  "notes": "v1.5.166: Add saved multi-select Region classifications (Local, Michigan, MI-WI, Great Lakes, National, North America, World), automatic tagging from station distributors and geographic details, and immediate-save editorial overrides. Add Region dropdown beside narrower Topic, Secondary Topic, Length and Uses controls; integrate counts, filtering, undo/reset and existing accordion controls.",
   "updated": "2026-12-14"
 }
