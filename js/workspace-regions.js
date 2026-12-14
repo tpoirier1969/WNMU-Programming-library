@@ -88,13 +88,7 @@
       holder.appendChild(label);
     });
 
-    if (message) {
-      message.textContent = !id
-        ? 'Region tags are identified automatically when this program is saved.'
-        : !editable
-          ? 'Sign in as admin to change region tags.'
-          : 'Automatic tags are suggested from program details. Changes to these tags save immediately.';
-    }
+    if (message) message.textContent = !id ? 'Automatically tagged after saving.' : '';
   }
 
   async function saveTag(tag, checked) {
@@ -173,13 +167,24 @@
       select.dispatchEvent(new Event('change', { bubbles: true }));
     });
 
-    // The initial cached program render may run before the server refresh.
-    // The patched loadPrograms fetch is authoritative for server data.
+    const styles = document.createElement('style');
+    styles.id = 'wnmu-region-editor-styles';
+    styles.textContent = [
+      '#programRegionEditor{border:1px solid rgba(20,96,119,.2);border-radius:9px;padding:9px 10px;min-width:0}',
+      '#programRegionEditor .program-region-heading{font-weight:800;font-size:.79rem;margin-bottom:6px}',
+      '#programRegionCheckboxes{display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px}',
+      '#programRegionCheckboxes .program-region-option{display:inline-flex;flex-direction:row;align-items:center;gap:4px;margin:0;font-size:.76rem;white-space:nowrap}',
+      '#programRegionCheckboxes .program-region-option input{margin:0;min-height:14px;width:15px;height:15px;accent-color:#006c7b}',
+      '#programRegionCheckboxes .program-region-auto{font-size:.65rem;color:#53737b}',
+      '#programRegionMessage{display:block;font-size:.69rem;color:#496a72;margin-top:4px}',
+      '#programRegionMessage:empty{display:none}'
+    ].join('\n');
+    document.head.appendChild(styles);
+    // Deferred scripts run after the HTML is parsed; install before the
+    // earlier DOMContentLoaded listeners begin their initial database load.
     renderEditor();
   }
 
   window.WNMUProgramRegions = Object.freeze({ REGIONS, tagsFor, reload });
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', install, { once: true });
-  } else install();
+  install();
 })();
