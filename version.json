@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.162",
-  "requiredAppVersion": "v1.5.162",
-  "publishedVersion": "v1.5.162",
-  "appVersion": "v1.5.162",
-  "version": "v1.5.162",
-  "legacyCompatibilityVersion": "v1.5.162",
+  "currentAppVersion": "v1.5.163",
+  "requiredAppVersion": "v1.5.163",
+  "publishedVersion": "v1.5.163",
+  "appVersion": "v1.5.163",
+  "version": "v1.5.163",
+  "legacyCompatibilityVersion": "v1.5.163",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.162: Add Process Program Offers link next to WNMU HOME; opens ChatGPT with the existing automation's on-demand instruction.",
-  "updated": "2026-12-02"
+  "notes": "v1.5.163: Add persistent Compact filters mode to the Programming Library workspace. Quick-filter buttons remain available while detailed filters are hidden, providing more vertical room for the program list. Existing full/hidden filter controls remain intact.",
+  "updated": "2026-12-14"
 }
