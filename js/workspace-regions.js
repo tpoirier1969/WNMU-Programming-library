@@ -158,14 +158,16 @@
     if (checked) next.add(tag); else next.delete(tag);
     savingTags = true;
     renderEditor();
+    let failure = null;
     try {
       await persistManual(id, next, true);
     } catch (error) {
       console.error('Region tag save failed:', error);
-      message('Region change not saved: ' + error.message);
+      failure = error;
     } finally {
       savingTags = false;
       renderEditor();
+      if (failure) message('Region change not saved: ' + failure.message);
     }
   }
 
@@ -181,14 +183,16 @@
     if (savingTags) return;
     savingTags = true;
     renderEditor();
+    let failure = null;
     try {
       await persistManual(id, new Set(), false);
     } catch (error) {
       console.error('Resetting automatic regions failed:', error);
-      message('Could not restore automatic regions: ' + error.message);
+      failure = error;
     } finally {
       savingTags = false;
       renderEditor();
+      if (failure) message('Could not restore automatic regions: ' + failure.message);
     }
   }
 
