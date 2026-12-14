@@ -217,6 +217,7 @@ function snapshotViewState() {
     codeFilter: selectedValues(els.codeFilter),
     topicFilter: selectedValues(els.topicFilter),
     secondaryTopicFilter: selectedValues(els.secondaryTopicFilter),
+    regionFilter: selectedValues(els.regionFilter),
     lengthFilter: selectedValues(els.lengthFilter),
     distributorFilter: els.distributorFilter.value,
     programTypeFilter: els.programTypeFilter.value,
@@ -248,6 +249,7 @@ function applySnapshot(snapshot) {
   setMultiSelectValues(els.codeFilter, snapshot.codeFilter || []);
   setMultiSelectValues(els.topicFilter, snapshot.topicFilter || []);
   setMultiSelectValues(els.secondaryTopicFilter, snapshot.secondaryTopicFilter || []);
+  setMultiSelectValues(els.regionFilter, snapshot.regionFilter || []);
   setMultiSelectValues(els.lengthFilter, snapshot.lengthFilter || []);
   els.distributorFilter.value = snapshot.distributorFilter || '';
   els.programTypeFilter.value = snapshot.programTypeFilter || '';
@@ -315,6 +317,7 @@ function resetFilters() {
   clearMultiSelect(els.codeFilter);
   clearMultiSelect(els.topicFilter);
   clearMultiSelect(els.secondaryTopicFilter);
+  clearMultiSelect(els.regionFilter);
   clearMultiSelect(els.lengthFilter);
   els.distributorFilter.value = '';
   els.programTypeFilter.value = '';
@@ -349,6 +352,7 @@ function activePrograms() {
   const codes = selectedValues(els.codeFilter).map((value) => normalizeText(value).toUpperCase()).sort().join('|');
   const topics = selectedValues(els.topicFilter).sort().join('|');
   const secondaryTopics = selectedValues(els.secondaryTopicFilter).sort().join('|');
+  const regions = selectedValues(els.regionFilter).sort().join('|');
   const lengths = selectedValues(els.lengthFilter).sort().join('|');
   const distributor = els.distributorFilter.value;
   const programType = els.programTypeFilter.value;
@@ -364,6 +368,8 @@ function activePrograms() {
     codes,
     topics,
     secondaryTopics,
+    regions,
+    String(state.regionDataRevision || 0),
     lengths,
     distributor,
     programType,
@@ -378,6 +384,7 @@ function activePrograms() {
   const codeSet = new Set(codes ? codes.split('|') : []);
   const topicSet = new Set(topics ? topics.split('|') : []);
   const secondarySet = new Set(secondaryTopics ? secondaryTopics.split('|') : []);
+  const regionSet = new Set(regions ? regions.split('|') : []);
   const lengthSet = new Set(lengths ? lengths.split('|') : []);
 
   const items = programsInCurrentViewPool().filter((item) => {
@@ -389,6 +396,7 @@ function activePrograms() {
     if (codeSet.size && !codeSet.has(derived.legacyCode)) return false;
     if (topicSet.size && !derived.topicValues.some((topic) => topicSet.has(topic))) return false;
     if (secondarySet.size && !derived.secondaryTopicValues.some((topic) => secondarySet.has(topic))) return false;
+    if (regionSet.size && !(window.WNMUProgramRegions?.tagsFor?.(item) || []).some((tag) => regionSet.has(tag))) return false;
     if (lengthSet.size && !lengthSet.has(derived.lengthValue)) return false;
     if (distributor && item.distributor !== distributor) return false;
     if (programType && item.program_type !== programType) return false;
