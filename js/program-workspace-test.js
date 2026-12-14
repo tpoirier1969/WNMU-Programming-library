@@ -455,20 +455,20 @@
       }
 
       /* v1.5.125 modular filter-control layout */
-      body.workspace-test-page #controlsPanel .filters-grid > .filter-box:nth-child(-n+4) .filter-label-row {
+      body.workspace-test-page #controlsPanel .filters-grid > .filter-box:nth-child(-n+5) .filter-label-row {
         align-items: flex-start !important;
         margin-bottom: 2px !important;
       }
-      body.workspace-test-page #controlsPanel .filters-grid > .filter-box:nth-child(-n+4) .filter-label-row > .filter-label {
+      body.workspace-test-page #controlsPanel .filters-grid > .filter-box:nth-child(-n+5) .filter-label-row > .filter-label {
         min-width: 0 !important;
         overflow: hidden !important;
         text-overflow: ellipsis !important;
       }
-      body.workspace-test-page #controlsPanel .filters-grid > .filter-box:nth-child(-n+4) .filter-label-actions {
+      body.workspace-test-page #controlsPanel .filters-grid > .filter-box:nth-child(-n+5) .filter-label-actions {
         gap: 3px !important;
         transform: translateY(-2px) !important;
       }
-      body.workspace-test-page #controlsPanel .filters-grid > .filter-box:nth-child(-n+4) .filter-label-actions .mini-clear {
+      body.workspace-test-page #controlsPanel .filters-grid > .filter-box:nth-child(-n+5) .filter-label-actions .mini-clear {
         min-height: 22px !important;
         height: 22px !important;
         padding: 2px 4px !important;
