@@ -14,7 +14,8 @@
     { id: 'distributorFilter', kind: 'distributor' },
     { id: 'programTypeFilter', kind: 'type' },
     { id: 'statusFilter', kind: 'status' },
-    { id: 'ratingFilter', kind: 'rating' }
+    { id: 'ratingFilter', kind: 'rating' },
+    { id: 'simulcastFilter', kind: 'simulcast' }
   ];
   const SCOPE_ID = 'workspaceActiveScopeFilter';
   const FACET_IDS = new Set([...FACETS.map((facet) => facet.id), SCOPE_ID]);
@@ -66,6 +67,7 @@
       type: current('programTypeFilter'),
       status: current('statusFilter'),
       rating: current('ratingFilter'),
+      simulcast: current('simulcastFilter'),
       rightsBegin: current('rightsWindowStartFilter'),
       rightsEnd: current('rightsWindowEndFilter'),
       episodeMin: episodeBound('episodeMinFilter'),
@@ -99,7 +101,8 @@
       !c.distributor || program.distributor === c.distributor,
       !c.type || program.program_type === c.type,
       !c.status || c.status === 'expired' || matchesView(program, c.status),
-      ratingMatches(program, c.rating)
+      ratingMatches(program, c.rating),
+      !c.simulcast || (c.simulcast === 'yes' ? program.simulcast_granted === true : c.simulcast === 'no' ? program.simulcast_granted === false : program.simulcast_granted == null)
     ];
   }
 
@@ -133,7 +136,7 @@
       if (!failures) baseMatches += 1;
 
       // At most one active facet can fail for a record to count toward
-      // a candidate from any one facet. One pass covers all nine facets.
+      // a candidate from any one facet. One pass covers all ten facets.
       for (let i = 0; i < FACETS.length; i += 1) {
         if (failures === 1 && failureIndex !== i) continue;
         const id = FACETS[i].id;
@@ -162,6 +165,9 @@
             Array.from(byId(id)?.options || []).forEach((option) => {
               if (option.value && ratingMatches(program, option.value)) bump(map, option.value);
             });
+            break;
+          case 'simulcast':
+            bump(map, program.simulcast_granted === true ? 'yes' : program.simulcast_granted === false ? 'no' : 'unknown');
             break;
         }
       }
