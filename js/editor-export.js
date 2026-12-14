@@ -10,7 +10,7 @@ function openEditor(id = null, duplicate = false, options = {}) {
   }
 
   const openToken = ++state.editorOpenToken;
-  const fields = ['title','legacy_code','notes','episode_season','nola_eidr','program_type','length_minutes','topic','secondary_topic','aired_13_1','aired_13_3','distributor','vote','rights_begin','rights_end','rights_notes','package_type','server_tape','rating'];
+  const fields = ['title','legacy_code','notes','episode_season','nola_eidr','program_type','length_minutes','topic','secondary_topic','aired_13_1','aired_13_3','distributor','vote','rights_begin','rights_end','rights_notes','package_type','server_tape','rating','simulcast_granted'];
 
   state.selectedId = item?.id || null;
   els.drawer.classList.remove('hidden');
@@ -169,6 +169,7 @@ async function saveProgram(event) {
     rights_notes: form.elements.rights_notes.value || null,
     package_type: form.elements.package_type.value || null,
     server_tape: form.elements.server_tape.value || null,
+    simulcast_granted: form.elements.simulcast_granted?.value === 'true' ? true : form.elements.simulcast_granted?.value === 'false' ? false : null,
     distributor: form.elements.distributor.value || null,
     exclude_from_auto_archive: Boolean(existingItem?.exclude_from_auto_archive),
     is_archived: Boolean(existingItem?.is_archived)
