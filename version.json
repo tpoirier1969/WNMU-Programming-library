@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.163",
-  "requiredAppVersion": "v1.5.163",
-  "publishedVersion": "v1.5.163",
-  "appVersion": "v1.5.163",
-  "version": "v1.5.163",
-  "legacyCompatibilityVersion": "v1.5.163",
+  "currentAppVersion": "v1.5.164",
+  "requiredAppVersion": "v1.5.164",
+  "publishedVersion": "v1.5.164",
+  "appVersion": "v1.5.164",
+  "version": "v1.5.164",
+  "legacyCompatibilityVersion": "v1.5.164",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.163: Add persistent Compact filters mode to the Programming Library workspace. Quick-filter buttons remain available while detailed filters are hidden, providing more vertical room for the program list. Existing full/hidden filter controls remain intact.",
+  "notes": "v1.5.164: Replace the Programming Library's Hide/Show filters text button with an accessible accordion chevron, pointing down when expanded and right when collapsed. Compact filters remains a separate option; filter selections and saved collapse preferences are preserved.",
   "updated": "2026-12-14"
 }
