@@ -591,6 +591,7 @@ function collectPayload() {
     rights_begin: normalizeIsoDate(form.elements.rights_begin.value) || null,
     rights_end: normalizeIsoDate(form.elements.rights_end.value) || null,
     rights_notes: normalizeText(form.elements.rights_notes.value) || null,
+    simulcast_granted: form.elements.simulcast_granted?.value === 'true' ? true : form.elements.simulcast_granted?.value === 'false' ? false : null,
     package_type: normalizeText(form.elements.package_type.value) || null,
     server_tape: normalizeText(form.elements.server_tape.value) || null,
     distributor: normalizeText(form.elements.distributor.value) || null,
@@ -662,6 +663,33 @@ Save anyway?`);
     if (error) throw error;
     const programId = data?.id;
     state.lastSavedId = programId;
+    let regionNote = '';
+    const manuallySelectedRegions = Array.from(els.programForm.querySelectorAll('input[data-new-program-region]:checked'))
+      .map((checkbox) => checkbox.dataset.newProgramRegion);
+    if (manuallySelectedRegions.length) {
+      try {
+        const { data: savedRegion, error: regionError } = await state.supabase
+          .from('program_regions')
+          .update({
+            manual_locked: true,
+            added_tags: manuallySelectedRegions,
+            removed_tags: [],
+            updated_at: new Date().toISOString()
+          })
+          .eq('program_id', programId)
+          .select('program_id,added_tags,manual_locked')
+          .single();
+        if (regionError) throw regionError;
+        if (!savedRegion?.manual_locked ||
+            manuallySelectedRegions.some((tag) => !savedRegion.added_tags?.includes(tag))) {
+          throw Error('Manual regions were not confirmed.');
+        }
+      } catch (regionError) {
+        console.error('Program created but Region tags were not saved:', regionError);
+        regionNote = ' WARNING: Manual regions were not saved.';
+        alert('Program created, but manual Region tags were not saved: ' + regionError.message);
+      }
+    }
     let topicNote = '';
     try {
       await persistSecondaryTopicAssociations(payload.topic, payload.secondary_topic);
@@ -685,7 +713,7 @@ Save anyway?`);
       }
     }
 
-    const successText = `Created <strong>${escapeHtml(payload.title)}</strong>.${ratingNote}${topicNote}`;
+    const successText = `Created <strong>${escapeHtml(payload.title)}</strong>.${ratingNote}${topicNote}${regionNote}`;
     showSuccess(`${successText} <a href="index.html" id="openLibraryAfterSave">Open library</a>`);
     setFeedback(els.formFeedback, `Created ${payload.title}.`, 'success');
     setStatus(`Created ${payload.title}.`);
@@ -698,7 +726,7 @@ Save anyway?`);
 
     if (action === 'another') {
       resetFormForNewEntry();
-      setFeedback(els.formFeedback, `Created ${payload.title}. Start the next one.`, 'success');
+      setFeedback(els.formFeedback, `Created ${payload.title}. Start the next one.${regionNote}`, regionNote ? 'error' : 'success');
       showSuccess('');
       setStatus(`Created ${payload.title}. Ready for the next entry.`);
     }
