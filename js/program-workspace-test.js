@@ -960,19 +960,21 @@
     setWorkspaceImportant(grid, 'grid-auto-flow', 'row');
     setWorkspaceImportant(grid, 'grid-template-columns', compact
       ? 'minmax(0, 1fr) minmax(0, 1fr)'
-      : 'minmax(112px, .72fr) minmax(120px, .78fr) minmax(92px, .50fr) minmax(88px, .48fr)');
+      : 'minmax(90px, .70fr) minmax(92px, .72fr) minmax(106px, .80fr) minmax(68px, .48fr) minmax(66px, .46fr)');
 
     if (compact) {
       placeGridItem(gridChildren[0], '1', '1');
       placeGridItem(gridChildren[1], '2', '1');
       placeGridItem(gridChildren[2], '1', '2');
       placeGridItem(gridChildren[3], '2', '2');
-      placeGridItem(cluster, '1 / -1', '3');
+      placeGridItem(gridChildren[4], '1 / -1', '3');
+      placeGridItem(cluster, '1 / -1', '4');
     } else {
       placeGridItem(gridChildren[0], '1', '1');
       placeGridItem(gridChildren[1], '2', '1');
       placeGridItem(gridChildren[2], '3', '1');
       placeGridItem(gridChildren[3], '4', '1');
+      placeGridItem(gridChildren[4], '5', '1');
       placeGridItem(cluster, '1 / -1', '2');
     }
 
@@ -1042,6 +1044,7 @@
     return [
       { selectId: 'topicFilter', label: 'Topics', emptyLabel: 'All topics', allLabel: 'All topics selected', selectAllId: 'selectAllTopicFilter' },
       { selectId: 'secondaryTopicFilter', label: 'Secondary topics', emptyLabel: 'All secondary topics', allLabel: 'All secondary selected', selectAllId: 'selectAllSecondaryTopicFilter' },
+      { selectId: 'regionFilter', label: 'Region', emptyLabel: 'All regions', allLabel: 'All regions selected', selectAllId: 'selectAllRegionFilter' },
       { selectId: 'lengthFilter', label: 'Lengths', emptyLabel: 'All lengths', allLabel: 'All lengths selected', selectAllId: 'selectAllLengthFilter' },
       { selectId: 'codeFilter', label: 'Uses', emptyLabel: 'All uses', allLabel: 'All uses selected', selectAllId: 'selectAllCodeFilter' }
     ];
@@ -1186,6 +1189,7 @@
 
     const clearButtonId = config.selectId === 'topicFilter' ? 'clearTopicFilter'
       : config.selectId === 'secondaryTopicFilter' ? 'clearSecondaryTopicFilter'
+      : config.selectId === 'regionFilter' ? 'clearRegionFilter'
       : config.selectId === 'lengthFilter' ? 'clearLengthFilter'
       : config.selectId === 'codeFilter' ? 'clearCodeFilter'
       : '';
@@ -1399,6 +1403,8 @@
     if (topics.length) addFilterSummaryPart(parts, 'Topics', topics.slice(0, 3).join(', ') + (topics.length > 3 ? ` +${topics.length - 3}` : ''));
     const secondary = selectedOptionLabels(document.getElementById('secondaryTopicFilter'));
     if (secondary.length) addFilterSummaryPart(parts, 'Secondary', secondary.slice(0, 3).join(', ') + (secondary.length > 3 ? ` +${secondary.length - 3}` : ''));
+    const regions = selectedOptionLabels(document.getElementById('regionFilter'));
+    if (regions.length) addFilterSummaryPart(parts, 'Region', regions.slice(0, 3).join(', ') + (regions.length > 3 ? ` +${regions.length - 3}` : ''));
     const lengths = selectedOptionLabels(document.getElementById('lengthFilter'));
     if (lengths.length) addFilterSummaryPart(parts, 'Lengths', lengths.slice(0, 4).join(', ') + (lengths.length > 4 ? ` +${lengths.length - 4}` : ''));
     const uses = selectedOptionLabels(document.getElementById('codeFilter'));
