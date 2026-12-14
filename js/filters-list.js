@@ -223,6 +223,7 @@ function snapshotViewState() {
     programTypeFilter: els.programTypeFilter.value,
     statusFilter: els.statusFilter.value,
     ratingFilter: els.ratingFilter?.value || '',
+    simulcastFilter: els.simulcastFilter?.value || '',
     rightsWindowStartFilter: els.rightsWindowStartFilter?.value || '',
     rightsWindowEndFilter: els.rightsWindowEndFilter?.value || '',
     currentView: state.currentView
@@ -255,6 +256,7 @@ function applySnapshot(snapshot) {
   els.programTypeFilter.value = snapshot.programTypeFilter || '';
   els.statusFilter.value = snapshot.statusFilter === 'expired' ? '' : (snapshot.statusFilter || '');
   if (els.ratingFilter) els.ratingFilter.value = snapshot.ratingFilter || '';
+  if (els.simulcastFilter) els.simulcastFilter.value = snapshot.simulcastFilter || '';
   if (els.rightsWindowStartFilter) els.rightsWindowStartFilter.value = snapshot.rightsWindowStartFilter || '';
   if (els.rightsWindowEndFilter) els.rightsWindowEndFilter.value = snapshot.rightsWindowEndFilter || '';
   state.currentView = snapshot.currentView === 'expired' ? 'archived' : (snapshot.currentView || 'all');
@@ -323,6 +325,7 @@ function resetFilters() {
   els.programTypeFilter.value = '';
   els.statusFilter.value = '';
   if (els.ratingFilter) els.ratingFilter.value = '';
+  if (els.simulcastFilter) els.simulcastFilter.value = '';
   if (els.rightsWindowStartFilter) els.rightsWindowStartFilter.value = '';
   if (els.rightsWindowEndFilter) els.rightsWindowEndFilter.value = '';
   state.currentView = 'all';
@@ -358,6 +361,7 @@ function activePrograms() {
   const programType = els.programTypeFilter.value;
   const status = els.statusFilter.value;
   const ratingFilter = els.ratingFilter?.value || '';
+  const simulcastFilter = els.simulcastFilter?.value || '';
   const rightsWindowStart = els.rightsWindowStartFilter?.value || '';
   const rightsWindowEnd = els.rightsWindowEndFilter?.value || '';
   const cacheKey = [
@@ -375,6 +379,7 @@ function activePrograms() {
     programType,
     status,
     ratingFilter,
+    simulcastFilter,
     rightsWindowStart,
     rightsWindowEnd
   ].join('||');
@@ -401,6 +406,9 @@ function activePrograms() {
     if (distributor && item.distributor !== distributor) return false;
     if (programType && item.program_type !== programType) return false;
     if (status && status !== 'expired' && !matchesView(item, status)) return false;
+    if (simulcastFilter === 'yes' && item.simulcast_granted !== true) return false;
+    if (simulcastFilter === 'no' && item.simulcast_granted !== false) return false;
+    if (simulcastFilter === 'unknown' && item.simulcast_granted != null) return false;
     if (ratingFilter) {
       const rating = getProgramRating(item);
       switch (ratingFilter) {
