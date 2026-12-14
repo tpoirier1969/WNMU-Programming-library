@@ -663,12 +663,31 @@
         margin: 0 0 5px 0 !important;
         min-width: 0 !important;
       }
-      body.workspace-test-page #workspaceFilterToggleBtn {
+      body.workspace-test-page #controlsPanel #workspaceFilterToggleBtn {
+        display: inline-grid !important;
+        place-items: center !important;
+        width: 30px !important;
+        min-width: 30px !important;
+        height: 28px !important;
         min-height: 28px !important;
-        padding: 4px 9px !important;
-        border-radius: 999px !important;
-        font-size: .74rem !important;
-        white-space: nowrap !important;
+        padding: 0 !important;
+        border-radius: 8px !important;
+        cursor: pointer !important;
+      }
+      body.workspace-test-page #workspaceFilterToggleBtn .workspace-filter-chevron {
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-2px) rotate(45deg);
+        transition: transform 140ms ease;
+      }
+      body.workspace-test-page #workspaceFilterToggleBtn[aria-expanded="false"] .workspace-filter-chevron {
+        transform: translateX(-2px) rotate(-45deg);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body.workspace-test-page #workspaceFilterToggleBtn .workspace-filter-chevron { transition: none; }
       }
       body.workspace-test-page #workspaceActiveFilters {
         min-width: 0 !important;
@@ -1420,8 +1439,9 @@
     const button = document.getElementById('workspaceFilterToggleBtn');
     if (!controls || !button) return;
     controls.classList.toggle('workspace-filters-collapsed', Boolean(collapsed));
-    button.textContent = collapsed ? 'Show filters' : 'Hide filters';
     button.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    button.setAttribute('aria-label', collapsed ? 'Expand filters' : 'Collapse filters');
+    button.title = collapsed ? 'Expand filters' : 'Collapse filters';
     saveFiltersCollapsedPreference(Boolean(collapsed));
     updateWorkspaceFilterSummary();
   }
@@ -1466,7 +1486,7 @@
       row = document.createElement('div');
       row.id = 'workspaceFilterToggleRow';
       row.className = 'workspace-filter-toggle-row';
-      row.innerHTML = '<button type="button" id="workspaceFilterToggleBtn" class="mini-clear" aria-controls="controlsPanel" aria-expanded="true">Hide filters</button><div id="workspaceActiveFilters" class="workspace-active-filters" aria-live="polite">No filters in use</div>';
+      row.innerHTML = '<button type="button" id="workspaceFilterToggleBtn" class="mini-clear" aria-controls="workspaceFilterBody" aria-expanded="true" aria-label="Collapse filters" title="Collapse filters"><span class="workspace-filter-chevron" aria-hidden="true"></span></button><div id="workspaceActiveFilters" class="workspace-active-filters" aria-live="polite">No filters in use</div>';
       if (quickStrip && quickStrip.parentElement === controls) controls.insertBefore(row, quickStrip);
       else controls.insertBefore(row, controls.firstChild);
     } else if (row.parentElement !== controls) {
