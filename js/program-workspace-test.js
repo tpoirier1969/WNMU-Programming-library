@@ -2074,6 +2074,16 @@
         if (response.error) throw response.error;
 
         const refreshedId = response.data?.id || programId;
+        let regionWarning = '';
+        if (!programId && window.WNMUProgramRegions?.saveForNewProgram) {
+          try {
+            await window.WNMUProgramRegions.saveForNewProgram(refreshedId);
+          } catch (regionError) {
+            console.error('Program created, but manual Region tags were not saved:', regionError);
+            regionWarning = ' WARNING: Manual Region tags could not be saved.';
+            alert('Program created, but your manual Region tags were not saved: ' + regionError.message);
+          }
+        }
         const refreshedProgram = await fetchProgramById(refreshedId);
         mergeProgramIntoState(refreshedProgram);
         const lookupsChanged = syncLookupsFromProgram(refreshedProgram);
@@ -2098,7 +2108,7 @@
         }
 
         applyWorkspaceRightsArchiveOverlay();
-        const savedMessage = (!programId ? 'Created program.' : 'Saved changes.') + (payload.offer_review_pending === true ? ' Kept in Offers Review.' : '') + ratingWarning + topicWarning;
+        const savedMessage = (!programId ? 'Created program.' : 'Saved changes.') + (payload.offer_review_pending === true ? ' Kept in Offers Review.' : '') + ratingWarning + topicWarning + regionWarning;
         refreshUiAfterProgramMutation(savedMessage, { renderFilters: lookupsChanged });
         setLoading('');
         setWorkspaceFormDirty(false);
