@@ -77,6 +77,7 @@ const els = {
   clearCodeFilter: $('#clearCodeFilter'),
   statusFilter: $('#statusFilter'),
   ratingFilter: $('#ratingFilter'),
+  simulcastFilter: $('#simulcastFilter'),
   rightsWindowStartFilter: $('#rightsWindowStartFilter'),
   rightsWindowEndFilter: $('#rightsWindowEndFilter'),
   clearRightsWindowFilter: $('#clearRightsWindowFilter'),
