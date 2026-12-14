@@ -8,6 +8,7 @@
   const FACETS = [
     { id: 'topicFilter', kind: 'topic' },
     { id: 'secondaryTopicFilter', kind: 'secondary' },
+    { id: 'regionFilter', kind: 'region' },
     { id: 'lengthFilter', kind: 'length' },
     { id: 'codeFilter', kind: 'code' },
     { id: 'distributorFilter', kind: 'distributor' },
@@ -17,7 +18,7 @@
   ];
   const SCOPE_ID = 'workspaceActiveScopeFilter';
   const FACET_IDS = new Set([...FACETS.map((facet) => facet.id), SCOPE_ID]);
-  const MULTI_IDS = new Set(['topicFilter', 'secondaryTopicFilter', 'lengthFilter', 'codeFilter']);
+  const MULTI_IDS = new Set(['topicFilter', 'secondaryTopicFilter', 'regionFilter', 'lengthFilter', 'codeFilter']);
   let updateTimer = null;
   let lastCounts = null;
 
@@ -59,6 +60,7 @@
       codes: new Set([...selected('codeFilter')].map((v) => text(v).toUpperCase())),
       topics: selected('topicFilter'),
       secondary: selected('secondaryTopicFilter'),
+      regions: selected('regionFilter'),
       lengths: selected('lengthFilter'),
       distributor: current('distributorFilter'),
       type: current('programTypeFilter'),
@@ -91,6 +93,7 @@
         !derived.topicValues.some((value) => c.excludedTopic.has(value)),
       (!c.secondary.size || derived.secondaryTopicValues.some((value) => c.secondary.has(value))) &&
         !derived.secondaryTopicValues.some((value) => c.excludedSecondary.has(value)),
+      !c.regions.size || (window.WNMUProgramRegions?.tagsFor?.(program) || []).some((value) => c.regions.has(value)),
       !c.lengths.size || c.lengths.has(derived.lengthValue),
       !c.codes.size || c.codes.has(derived.legacyCode),
       !c.distributor || program.distributor === c.distributor,
@@ -130,7 +133,7 @@
       if (!failures) baseMatches += 1;
 
       // At most one active facet can fail for a record to count toward
-      // a candidate from any one facet. One pass covers all eight facets.
+      // a candidate from any one facet. One pass covers all nine facets.
       for (let i = 0; i < FACETS.length; i += 1) {
         if (failures === 1 && failureIndex !== i) continue;
         const id = FACETS[i].id;
@@ -142,6 +145,9 @@
             break;
           case 'secondary':
             new Set(derived.secondaryTopicValues).forEach((value) => bump(map, value));
+            break;
+          case 'region':
+            (window.WNMUProgramRegions?.tagsFor?.(program) || []).forEach((value) => bump(map, value));
             break;
           case 'length': bump(map, derived.lengthValue); break;
           case 'code': bump(map, derived.legacyCode); break;
