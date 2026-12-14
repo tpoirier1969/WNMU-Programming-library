@@ -1,14 +1,14 @@
 {
-  "currentAppVersion": "v1.5.166",
-  "requiredAppVersion": "v1.5.166",
-  "publishedVersion": "v1.5.166",
-  "appVersion": "v1.5.166",
-  "version": "v1.5.166",
-  "legacyCompatibilityVersion": "v1.5.166",
+  "currentAppVersion": "v1.5.167",
+  "requiredAppVersion": "v1.5.167",
+  "publishedVersion": "v1.5.167",
+  "appVersion": "v1.5.167",
+  "version": "v1.5.167",
+  "legacyCompatibilityVersion": "v1.5.167",
   "versionManifestSchema": 2,
   "enforceUpdates": true,
   "disableUpdateGate": false,
   "name": "WNMU Programming Library",
-  "notes": "v1.5.166: Add saved multi-select Region classifications (Local, Michigan, MI-WI, Great Lakes, National, North America, World), automatic tagging from station distributors and geographic details, and immediate-save editorial overrides. Add Region dropdown beside narrower Topic, Secondary Topic, Length and Uses controls; integrate counts, filtering, undo/reset and existing accordion controls.",
+  "notes": "v1.5.167: Allow protected manual Region tagging during new-program creation in both editors, with automatic-only classification for untouched selections; add Simulcast granted Yes/No/Not confirmed field and filter with contextual counts; synchronize program offer workflow for evidence-verified simulcast permissions. Preserve existing rights and reset-to-automatic behavior.",
   "updated": "2026-12-14"
 }
