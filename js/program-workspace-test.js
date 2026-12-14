@@ -1011,12 +1011,14 @@
       ['.cluster-status', '1 / span 2', '4'],
       ['.cluster-rating', '3 / span 2', '4'],
       ['.cluster-active-scope', '5 / span 2', '4'],
+      ['.cluster-simulcast', '1 / span 2', '5'],
       ['.cluster-clear-all', '5 / span 2', '5']
     ] : [
       ['.cluster-type', '1 / span 2', '1'],
       ['.cluster-search-text', '3 / span 6', '1'],
       ['.cluster-distributor', '9 / span 2', '1'],
-      ['.cluster-episodes', '11 / span 6', '1'],
+      ['.cluster-episodes', '11 / span 4', '1'],
+      ['.cluster-simulcast', '15 / span 2', '1'],
       ['.cluster-search-in', '1 / span 2', '2'],
       ['.cluster-rights-start', '3 / span 2', '2'],
       ['.cluster-rights-end', '5 / span 3', '2'],
@@ -1423,6 +1425,8 @@
     if (status && status !== 'All statuses') addFilterSummaryPart(parts, 'Status', status);
     const rating = labelForSelectedOption(document.getElementById('ratingFilter'));
     if (rating && rating !== 'All ratings') addFilterSummaryPart(parts, 'Rating', rating);
+    const simulcast = document.getElementById('simulcastFilter')?.value;
+    if (simulcast) addFilterSummaryPart(parts, 'Simulcast', simulcast === 'yes' ? 'Yes' : simulcast === 'no' ? 'No' : 'Not confirmed');
 
     try {
       const topicExcludeParts = window.WNMUWorkspaceTopicExclude?.summaryParts?.();
@@ -2025,6 +2029,7 @@
         rights_begin: normalizeIsoDate(form.elements.rights_begin.value) || null,
         rights_end: normalizeIsoDate(form.elements.rights_end.value) || null,
         rights_notes: form.elements.rights_notes.value || null,
+        simulcast_granted: form.elements.simulcast_granted?.value === 'true' ? true : form.elements.simulcast_granted?.value === 'false' ? false : null,
         package_type: form.elements.package_type.value || null,
         server_tape: form.elements.server_tape.value || null,
         distributor: form.elements.distributor.value || null,
