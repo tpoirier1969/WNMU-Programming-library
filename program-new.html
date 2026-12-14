@@ -214,6 +214,11 @@
       .standalone-card { padding-top: 12px; padding-bottom: 12px; }
     }
 
+    .new-program-region-tags { border:1px solid #d3dee8; border-radius:10px; padding:8px 10px; margin:0; min-width:0; }
+    .new-program-region-tags legend { font-size:.86rem; font-weight:800; color:#17345f; padding:0 4px; }
+    .new-program-region-choices { display:flex; flex-wrap:wrap; gap:8px 15px; align-items:center; }
+    .new-program-region-choices label { display:inline-flex; flex-direction:row; align-items:center; gap:5px; font-size:.81rem; white-space:nowrap; }
+    .new-program-region-choices input[type=checkbox] { width:16px; height:16px; min-height:16px; padding:0; margin:0; }
   </style>
   <script defer src="js/program-duplicate-rules.js?v=1.5.154"></script>
   <script defer src="js/program-new.js?v=1.5.154"></script>
@@ -316,6 +321,19 @@
               </label>
             </div>
 
+            <fieldset class="new-program-region-tags span-full" aria-label="Manually selected regions">
+              <legend>Regions (optional)</legend>
+              <div class="new-program-region-choices">
+                <label><input type="checkbox" data-new-program-region="Local" /> Local</label>
+                <label><input type="checkbox" data-new-program-region="Michigan" /> Michigan</label>
+                <label><input type="checkbox" data-new-program-region="MI-WI" /> MI-WI</label>
+                <label><input type="checkbox" data-new-program-region="Great Lakes" /> Great Lakes</label>
+                <label><input type="checkbox" data-new-program-region="National" /> National</label>
+                <label><input type="checkbox" data-new-program-region="North America" /> North America</label>
+                <label><input type="checkbox" data-new-program-region="World" /> World</label>
+              </div>
+            </fieldset>
+
             <div class="new-program-distribution-row span-full">
               <label class="distributor-field">Distributor
                 <input name="distributor" type="text" list="distributorList" placeholder="Choose or type a new distributor" />
@@ -350,6 +368,13 @@
               </label>
               <label class="rights-notes-field">Rights notes
                 <input name="rights_notes" type="text" />
+              </label>
+              <label class="simulcast-rights-field">Simulcast granted
+                <select name="simulcast_granted">
+                  <option value="">Not confirmed</option>
+                  <option value="true">Yes</option>
+                  <option value="false">No</option>
+                </select>
               </label>
             </div>
 
